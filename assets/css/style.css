@@ -1,0 +1,251 @@
+/* سيرة لايت — مدونة السيرة النبوية
+   ورقة أنماط واحدة. عربية أولاً، RTL بالأساس، خصائص منطقية، بلا تباعد حروف في العربية. */
+
+:root{
+  --paper:#f8f5ee;
+  --paper-2:#f1ece0;
+  --card:#fffdf8;
+  --ink:#1c1a16;
+  --ink-2:#3b3730;
+  --muted:#6d6558;
+  --line:rgba(28,26,22,.14);
+  --line-2:rgba(28,26,22,.24);
+  --green:#0e5a46;
+  --green-2:#0a4636;
+  --green-dim:rgba(14,90,70,.08);
+  --gold:#96702f;
+  --gold-dim:rgba(150,112,47,.10);
+  --max:44rem;
+  --wide:64rem;
+  --pad:clamp(1.15rem,4vw,2rem);
+  --radius:6px;
+  --font-ar:"Amiri","Noto Naskh Arabic","Traditional Arabic","Geeza Pro","Times New Roman",serif;
+  --font-ui:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --font-la:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-ar);
+  font-size:clamp(1.05rem,1.5vw,1.18rem);
+  line-height:2;
+  -webkit-font-smoothing:antialiased;
+}
+
+html[lang="en"] body{
+  font-family:var(--font-la);
+  font-size:clamp(1rem,1.2vw,1.09rem);
+  line-height:1.75;
+}
+
+a{color:var(--green);text-decoration:none;text-underline-offset:.18em}
+a:hover{color:var(--green-2);text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+img{max-width:100%;height:auto;display:block}
+
+.skip{
+  position:absolute;inset-inline-start:-9999px;top:0;
+  background:var(--green);color:#fff;padding:.6rem 1rem;z-index:9;
+}
+.skip:focus{inset-inline-start:0}
+
+/* ---------- header ---------- */
+
+.site-head{
+  border-block-end:1px solid var(--line);
+  background:linear-gradient(180deg,var(--paper-2),transparent);
+}
+.site-head .wrap{
+  max-width:var(--wide);margin:0 auto;padding:1.1rem var(--pad) .9rem;
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.4rem;
+}
+.brand{display:flex;flex-direction:column;line-height:1.3;margin-inline-end:auto}
+.brand a{color:var(--ink)}
+.brand .name{
+  font-family:var(--font-ar);font-size:1.32rem;font-weight:700;letter-spacing:0;
+}
+.brand .tag{
+  font-family:var(--font-ui);font-size:.74rem;color:var(--muted);
+  letter-spacing:.06em;text-transform:uppercase;
+}
+html[lang="ar"] .brand .tag{font-family:var(--font-ar);font-size:.85rem;letter-spacing:0;text-transform:none}
+
+.nav{display:flex;flex-wrap:wrap;gap:.3rem 1.15rem;align-items:baseline}
+.nav a{
+  font-family:var(--font-ui);font-size:.86rem;color:var(--ink-2);
+  padding-block:.25rem;border-block-end:2px solid transparent;
+}
+html[lang="ar"] .nav a{font-family:var(--font-ar);font-size:1rem}
+.nav a:hover{text-decoration:none;border-block-end-color:var(--gold)}
+.nav a[aria-current="page"]{border-block-end-color:var(--green);color:var(--ink)}
+.lang{
+  font-family:var(--font-ui);font-size:.8rem;color:var(--muted);
+  border:1px solid var(--line-2);border-radius:999px;padding:.15rem .7rem;
+}
+
+/* ---------- shell ---------- */
+
+main{display:block}
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 var(--pad)}
+.narrow{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- hero (index) ---------- */
+
+.hero{padding:clamp(2.2rem,6vw,4rem) 0 1.4rem}
+.hero h1{
+  font-size:clamp(1.9rem,4.6vw,2.9rem);
+  line-height:1.35;margin:0 0 .8rem;font-weight:700;letter-spacing:0;
+}
+.hero p{
+  margin:0;max-width:36rem;color:var(--ink-2);font-size:1.06em;
+}
+.hero .rule{
+  width:4.5rem;height:3px;background:var(--gold);border:0;margin:1.4rem 0 0;
+}
+
+/* ---------- post list ---------- */
+
+.posts{list-style:none;margin:1.6rem 0 0;padding:0}
+.posts li{
+  border-block-start:1px solid var(--line);
+  padding:1.5rem 0;
+  display:grid;grid-template-columns:auto 1fr;gap:.2rem 1.1rem;
+}
+.posts li:last-child{border-block-end:1px solid var(--line)}
+.posts .num{
+  font-family:var(--font-ui);font-size:.8rem;color:var(--gold);
+  padding-block-start:.55rem;font-variant-numeric:tabular-nums;
+}
+html[lang="ar"] .posts .num{font-family:var(--font-ar);font-size:.95rem}
+.posts h2{
+  font-size:clamp(1.25rem,2.6vw,1.55rem);line-height:1.5;margin:0 0 .35rem;font-weight:700;
+  letter-spacing:0;
+}
+.posts h2 a{color:var(--ink)}
+.posts h2 a:hover{color:var(--green);text-decoration:none}
+.posts .dek{margin:0 0 .5rem;color:var(--ink-2)}
+.posts .meta{
+  font-family:var(--font-ui);font-size:.78rem;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:.35rem .9rem;
+}
+html[lang="ar"] .posts .meta{font-family:var(--font-ar);font-size:.88rem}
+.posts .meta .dot{color:var(--line-2)}
+
+/* ---------- article ---------- */
+
+.post-head{padding:clamp(1.8rem,5vw,3rem) 0 1.2rem}
+.post-head .kicker{
+  font-family:var(--font-ui);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 .6rem;
+}
+html[lang="ar"] .post-head .kicker{font-family:var(--font-ar);font-size:.9rem;letter-spacing:0;text-transform:none}
+.post-head h1{
+  font-size:clamp(1.75rem,4.4vw,2.6rem);line-height:1.4;margin:0 0 .9rem;font-weight:700;letter-spacing:0;
+}
+.post-head .standfirst{
+  font-size:1.1em;color:var(--ink-2);margin:0 0 1.1rem;max-width:38rem;
+}
+.post-head .meta{
+  font-family:var(--font-ui);font-size:.8rem;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:.3rem .9rem;align-items:baseline;
+  border-block-start:1px solid var(--line);padding-block-start:.9rem;
+}
+html[lang="ar"] .post-head .meta{font-family:var(--font-ar);font-size:.9rem}
+
+article{padding-block-end:2rem}
+article p{margin:0 0 1.15em}
+article h2{
+  font-size:clamp(1.2rem,2.4vw,1.45rem);line-height:1.5;margin:2.2rem 0 .7rem;font-weight:700;letter-spacing:0;
+}
+article h2::before{
+  content:"";display:block;width:2rem;height:2px;background:var(--gold);margin-block-end:.6rem;
+}
+article blockquote{
+  margin:1.6rem 0;padding:.9rem 1.15rem;
+  border-inline-start:3px solid var(--gold);
+  background:var(--gold-dim);
+  color:var(--ink);
+}
+article blockquote p:last-child{margin:0}
+article blockquote cite{
+  display:block;margin-block-start:.5rem;font-family:var(--font-ui);
+  font-size:.8rem;font-style:normal;color:var(--muted);
+}
+html[lang="ar"] article blockquote cite{font-family:var(--font-ar);font-size:.9rem}
+
+.lesson{
+  margin:2rem 0;padding:1.1rem 1.25rem;
+  background:var(--green-dim);border:1px solid rgba(14,90,70,.18);border-radius:var(--radius);
+}
+.lesson .label{
+  font-family:var(--font-ui);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--green);margin:0 0 .4rem;
+}
+html[lang="ar"] .lesson .label{font-family:var(--font-ar);font-size:.9rem;letter-spacing:0;text-transform:none}
+.lesson p:last-child{margin:0}
+
+figure{margin:1.9rem 0}
+figure img{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-2)}
+figcaption{
+  font-family:var(--font-ui);font-size:.78rem;color:var(--muted);
+  margin-block-start:.5rem;line-height:1.6;
+}
+html[lang="ar"] figcaption{font-family:var(--font-ar);font-size:.86rem}
+
+.watch{
+  margin:2.2rem 0;padding:1.1rem 1.25rem;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--card);
+  display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:baseline;
+}
+.watch .label{
+  font-family:var(--font-ui);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+}
+html[lang="ar"] .watch .label{font-family:var(--font-ar);font-size:.9rem;letter-spacing:0;text-transform:none}
+.watch a{font-weight:700}
+
+.sources{
+  margin:2.4rem 0 0;padding-block-start:1.1rem;border-block-start:1px solid var(--line-2);
+  font-size:.94em;color:var(--ink-2);
+}
+.sources h2{font-size:1.05rem;margin:0 0 .6rem}
+.sources h2::before{display:none}
+.sources ul{margin:0;padding-inline-start:1.1rem}
+.sources li{margin-block-end:.45rem}
+.sources .credits{font-size:.86em;color:var(--muted)}
+
+.post-foot{
+  margin:2rem 0 0;padding:1.2rem 0 0;border-block-start:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;justify-content:space-between;
+  font-family:var(--font-ui);font-size:.85rem;
+}
+html[lang="ar"] .post-foot{font-family:var(--font-ar);font-size:.95rem}
+
+/* ---------- footer ---------- */
+
+.site-foot{
+  margin-block-start:clamp(2.5rem,6vw,4rem);
+  border-block-start:1px solid var(--line);
+  background:var(--paper-2);
+}
+.site-foot .wrap{
+  max-width:var(--wide);margin:0 auto;padding:1.8rem var(--pad);
+  display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;
+  font-family:var(--font-ui);font-size:.82rem;color:var(--muted);
+}
+html[lang="ar"] .site-foot .wrap{font-family:var(--font-ar);font-size:.92rem}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}
+.site-foot a{color:var(--ink-2)}
+.site-foot .src{max-width:34rem;line-height:1.7}
+
+@media (max-width:34rem){
+  .posts li{grid-template-columns:1fr}
+  .posts .num{padding-block-start:0}
+  .site-head .wrap{padding-block-end:.7rem}
+}
