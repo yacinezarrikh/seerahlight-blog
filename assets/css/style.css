@@ -245,7 +245,9 @@ html[lang="ar"] .site-foot .wrap{font-family:var(--font-ar);font-size:.92rem}
 .site-foot .src{max-width:34rem;line-height:1.7}
 
 @media (max-width:34rem){
-  .posts li{grid-template-columns:1fr}
-  .posts .num{padding-block-start:0}
+  .posts li{grid-template-columns:1fr;gap:0}
+  .posts .num{display:none}
+  .nav{gap:.25rem .9rem}
+  .site-head .wrap{gap:.5rem}
   .site-head .wrap{padding-block-end:.7rem}
 }
